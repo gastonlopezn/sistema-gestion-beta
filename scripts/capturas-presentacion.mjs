@@ -88,6 +88,18 @@ try {
   );
 }
 
+// Ficha de un taller (tiene CUIT) con compras y presupuestos.
+await panel.goto(`${BASE}/panel/clientes?tipo=taller`);
+const talleres = await panel
+  .locator("tbody tr a")
+  .evaluateAll((enlaces) => enlaces.map((a) => a.getAttribute("href")));
+for (const ficha of talleres) {
+  await panel.goto(`${BASE}${ficha}`);
+  await panel.waitForSelector("text=Últimas compras");
+  if (!(await panel.getByText("No tiene presupuestos").count())) break;
+}
+await panel.screenshot({ path: archivo("clientes.png") });
+
 await panel.goto(`${BASE}/panel/estadisticas`);
 await panel.waitForSelector("text=Productos más vendidos");
 await panel.screenshot({ path: archivo("estadisticas.png") });
