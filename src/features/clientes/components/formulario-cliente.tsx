@@ -74,7 +74,10 @@ export function FormularioCliente({
       })}
       <div className="flex flex-col gap-2">
         <Label htmlFor="tipo">Tipo</Label>
+        {/* React resetea el formulario después de cada envío: la key vuelve a
+            montar el select para que muestre lo que se había elegido. */}
         <select
+          key={valor("tipo")}
           id="tipo"
           name="tipo"
           defaultValue={valor("tipo") || "particular"}
