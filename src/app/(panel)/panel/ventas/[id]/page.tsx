@@ -18,9 +18,21 @@ export default async function DetalleVentaPage({
   const venta = await obtenerVenta(id);
   if (!venta) notFound();
 
-  const datos = [
+  const datos: [string, React.ReactNode][] = [
     ["Fecha", formatearFechaHora(venta.fecha)],
-    ["Cliente", venta.cliente?.nombre ?? "Consumidor final"],
+    [
+      "Cliente",
+      venta.cliente ? (
+        <Link
+          href={`/panel/clientes/${venta.cliente.id}`}
+          className="hover:underline"
+        >
+          {venta.cliente.nombre}
+        </Link>
+      ) : (
+        "Consumidor final"
+      ),
+    ],
     ["Medio de pago", nombresMedioDePago[venta.medioPago]],
   ];
 

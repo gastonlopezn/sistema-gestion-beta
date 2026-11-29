@@ -16,8 +16,10 @@ const claseSelect =
 
 export function FormularioVenta({
   clientes,
+  clienteInicial,
 }: {
   clientes: { id: number; nombre: string }[];
+  clienteInicial?: number;
 }) {
   const [estado, enviar, enviando] = useActionState(registrarVenta, {});
   const [lineas, setLineas] = useState<Linea[]>([]);
@@ -36,7 +38,7 @@ export function FormularioVenta({
           <select
             id="clienteId"
             name="clienteId"
-            defaultValue="0"
+            defaultValue={clienteInicial ?? 0}
             className={claseSelect}
           >
             <option value="0">Consumidor final</option>

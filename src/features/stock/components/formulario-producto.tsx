@@ -97,7 +97,10 @@ export function FormularioProducto({
       </div>
       <div className="flex flex-col gap-2 sm:col-span-2">
         <Label htmlFor="proveedorId">Proveedor</Label>
+        {/* React resetea el formulario después de cada envío: la key vuelve a
+            montar el select para que muestre lo que se había elegido. */}
         <select
+          key={valor("proveedorId")}
           id="proveedorId"
           name="proveedorId"
           defaultValue={valor("proveedorId") || "0"}

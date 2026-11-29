@@ -50,6 +50,7 @@ export const modulosPanel: ModuloPanel[] = [
     nombre: "Clientes",
     descripcion: "Particulares, talleres y mayoristas",
     icono: Users,
+    issue: 28,
   },
   {
     href: "/panel/estadisticas",

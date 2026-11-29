@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 
+import { BotonDarDeBaja } from "@/components/panel/boton-dar-de-baja";
 import { EncabezadoPagina } from "@/components/panel/encabezado-pagina";
 import {
   actualizarProducto,
   darDeBajaProducto,
 } from "@/features/stock/actions";
-import { BotonDarDeBaja } from "@/features/stock/components/boton-dar-de-baja";
 import { EstadoStock } from "@/features/stock/components/estado-stock";
 import { FormularioProducto } from "@/features/stock/components/formulario-producto";
 import {
@@ -49,7 +49,10 @@ export default async function EditarProductoPage({
         textoBoton="Guardar cambios"
       />
       <div className="mt-8 max-w-3xl border-t pt-6">
-        <BotonDarDeBaja accion={darDeBajaProducto.bind(null, producto.id)} />
+        <BotonDarDeBaja
+          accion={darDeBajaProducto.bind(null, producto.id)}
+          aviso="Deja de aparecer en el stock."
+        />
       </div>
     </>
   );

@@ -31,3 +31,13 @@ const pesosCompacto = new Intl.NumberFormat("es-AR", {
 export function formatearPesosCompacto(valor: number) {
   return pesosCompacto.format(valor);
 }
+
+const fecha = new Intl.DateTimeFormat("es-AR", {
+  dateStyle: "short",
+  timeZone: "America/Argentina/Cordoba",
+});
+
+// Solo el día, en hora de Argentina: "29/11/26".
+export function formatearFecha(valor: Date): string {
+  return fecha.format(valor);
+}

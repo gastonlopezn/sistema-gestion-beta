@@ -5,9 +5,9 @@ Sitio web y sistema de gestión para **SM Repuestos**.
 El proyecto tiene dos partes que viven en la misma aplicación:
 
 1. **Landing pública** (`/`): para que los clientes conozcan el negocio, lo contacten y lo ubiquen en la ciudad.
-2. **Sistema de gestión** (`/panel`): stock, historial de ventas, presupuestos y estadísticas.
+2. **Sistema de gestión** (`/panel`): stock, historial de ventas, presupuestos, clientes y estadísticas.
 
-> Estado: **Fase 0, demo**. Por ahora el repo tiene solo la estructura base; las funcionalidades se definen con el cliente.
+> Estado: **Fase 0, demo**. Las funcionalidades se definen con el cliente.
 
 ## Stack
 
@@ -171,6 +171,14 @@ git push -u origin feat/12-alta-de-productos   # y abrir el PR hacia develop
   - **Enviar por WhatsApp**: abre `wa.me` con el detalle y el total. Si el teléfono del cliente se puede interpretar como número argentino, abre directo su chat; si no, WhatsApp deja elegir el contacto. El PDF no se adjunta solo: wa.me solo acepta texto.
   - **Convertir en venta** (o marcarlo como rechazado): registra la venta con los precios del presupuesto, descuenta stock y deja el presupuesto como aceptado con el enlace a la venta.
 
+### Clientes
+
+- `/panel/clientes`: listado paginado con búsqueda por nombre, teléfono, email o CUIT y filtro por tipo (particular, taller o mayorista). Muestra cuántas compras hizo cada uno, cuánto gastó y cuándo fue la última.
+- `/panel/clientes/nuevo` y `/panel/clientes/[id]/editar`: alta y edición. Solo el nombre es obligatorio; el CUIT se acepta con o sin guiones, se guarda como `30-12345678-9` y avisa si ya está cargado en otro cliente.
+- `/panel/clientes/[id]`: ficha con los datos, las tarjetas de compras, total comprado, ticket promedio y última compra, las últimas 10 compras (con enlace al historial de ventas filtrado por el cliente) y sus presupuestos. Desde ahí se abre una nueva venta o un nuevo presupuesto con el cliente ya elegido (`?cliente=ID`), o su chat de WhatsApp si el teléfono se puede interpretar como número argentino.
+- Los clientes no se borran: se dan de baja y dejan de aparecer en el listado y al cargar ventas o presupuestos, pero sus ventas y presupuestos los siguen mostrando y el filtro del historial de ventas también.
+- El detalle de cada venta y presupuesto enlaza a la ficha del cliente.
+
 ### Estadísticas
 
 - `/panel/estadisticas`: selector de período (30, 90 o 180 días) que afecta a las tarjetas, los más vendidos y los artículos sin movimiento.
@@ -187,7 +195,7 @@ El esquema vive en `src/db/schema/`, con una tabla por archivo:
 | --- | --- |
 | `productos` | Catálogo con código, marca, rubro, compatibilidad, costo, precio y stock |
 | `proveedores` | A quién se le compra cada producto |
-| `clientes` | Particulares, talleres y mayoristas |
+| `clientes` | Particulares, talleres y mayoristas, con baja lógica (`activo`) |
 | `ventas` / `venta_items` | Cada venta y sus productos, con el precio del momento |
 | `presupuestos` / `presupuesto_items` | Presupuestos y su estado; se pueden convertir en venta |
 | `movimientos_stock` | Cada entrada y salida de stock, para auditar |
