@@ -6,7 +6,13 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 
 // Pide una segunda confirmación en el mismo botón, sin ventanas emergentes.
-export function BotonDarDeBaja({ accion }: { accion: () => Promise<void> }) {
+export function BotonDarDeBaja({
+  accion,
+  aviso,
+}: {
+  accion: () => Promise<void>;
+  aviso: string;
+}) {
   const [confirmando, setConfirmando] = useState(false);
   const [pendiente, iniciar] = useTransition();
 
@@ -21,7 +27,7 @@ export function BotonDarDeBaja({ accion }: { accion: () => Promise<void> }) {
 
   return (
     <div className="flex items-center gap-2 text-sm">
-      <span>¿Seguro? Deja de aparecer en el stock.</span>
+      <span>¿Seguro? {aviso}</span>
       <Button
         variant="destructive"
         disabled={pendiente}
