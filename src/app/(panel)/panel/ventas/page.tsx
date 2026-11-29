@@ -4,11 +4,12 @@ import Link from "next/link";
 import { EncabezadoPagina } from "@/components/panel/encabezado-pagina";
 import { Paginacion } from "@/components/panel/paginacion";
 import { buttonVariants } from "@/components/ui/button";
+import { listarClientesParaElegir } from "@/features/clientes/queries";
 import { FiltrosVentas } from "@/features/ventas/components/filtros-ventas";
 import { ResumenVentas } from "@/features/ventas/components/resumen-ventas";
 import { TablaVentas } from "@/features/ventas/components/tabla-ventas";
 import { esMedioDePago } from "@/features/ventas/medios-de-pago";
-import { listarClientes, listarVentas } from "@/features/ventas/queries";
+import { listarVentas } from "@/features/ventas/queries";
 import { requerirSesion } from "@/lib/sesion";
 
 const fecha = (valor: string | string[] | undefined) =>
@@ -31,7 +32,8 @@ export default async function VentasPage({
 
   const [resultado, clientes] = await Promise.all([
     listarVentas(filtros),
-    listarClientes(),
+    // Incluye los dados de baja para poder ver sus compras anteriores.
+    listarClientesParaElegir({ incluirDadosDeBaja: true }),
   ]);
 
   return (

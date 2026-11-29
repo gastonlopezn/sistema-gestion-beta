@@ -17,10 +17,12 @@ import { crearPresupuesto } from "../actions";
 
 export function FormularioPresupuesto({
   clientes,
+  clienteInicial,
   hoy,
   validoHastaSugerido,
 }: {
   clientes: { id: number; nombre: string }[];
+  clienteInicial?: number;
   hoy: string;
   validoHastaSugerido: string;
 }) {
@@ -40,7 +42,7 @@ export function FormularioPresupuesto({
           <select
             id="clienteId"
             name="clienteId"
-            defaultValue="0"
+            defaultValue={clienteInicial ?? 0}
             className="border-input h-9 w-full rounded-lg border bg-transparent px-3 text-sm"
           >
             <option value="0">Consumidor final</option>

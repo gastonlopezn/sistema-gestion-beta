@@ -100,13 +100,6 @@ export async function obtenerVenta(id: number) {
   return venta ?? null;
 }
 
-export async function listarClientes() {
-  return db
-    .select({ id: clientes.id, nombre: clientes.nombre })
-    .from(clientes)
-    .orderBy(asc(clientes.nombre));
-}
-
 // Para el buscador de la venta: solo productos activos con stock.
 export async function buscarProductosConStock(texto: string) {
   const patron = `%${texto}%`;
