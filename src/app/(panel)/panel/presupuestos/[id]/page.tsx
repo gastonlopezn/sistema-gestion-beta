@@ -29,9 +29,21 @@ export default async function DetallePresupuestoPage({
     presupuesto.validoHasta,
     hoyEnArgentina(),
   );
-  const datos = [
+  const datos: [string, React.ReactNode][] = [
     ["Fecha", formatearFechaHora(presupuesto.fecha)],
-    ["Cliente", presupuesto.cliente?.nombre ?? "Consumidor final"],
+    [
+      "Cliente",
+      presupuesto.cliente ? (
+        <Link
+          href={`/panel/clientes/${presupuesto.cliente.id}`}
+          className="hover:underline"
+        >
+          {presupuesto.cliente.nombre}
+        </Link>
+      ) : (
+        "Consumidor final"
+      ),
+    ],
     [
       "Válido hasta",
       presupuesto.validoHasta ? formatearDia(presupuesto.validoHasta) : "-",
